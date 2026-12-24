@@ -15,3 +15,13 @@ const hangman={
 console.log(hangman.describe());
 hangman.play();
 console.log(hangman.play());
+
+function withTitle(game, title){
+    const newGame = {...game};
+    newGame.title = title;
+    return newGame;
+}
+const upgraded= withTitle(hangman, "איש תלוי משודרג")
+console.log(upgraded.describe());
+console.log(hangman.describe());
+console.log(hangman === upgraded); // false
