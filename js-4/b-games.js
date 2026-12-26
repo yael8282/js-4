@@ -1,10 +1,10 @@
 // ב
 class GameInfo{
-    constructor(lesson, emoji, title, link)
-    {
-        this.lesson=lesson;
-        this.emoji=emoji;
+    constructor(title, emoji, lesson, link)
+    {   
         this.title=title;
+        this.emoji=emoji;
+        this.lesson=lesson;
         this.link=link;
         this.addedAt=new Date();
     }
@@ -26,3 +26,46 @@ class GameInfo{
        </div>`;
     }
 } 
+const catalog=[
+    new GameInfo("משחק ניחושים", "🔢", 1, "https://yael8282.github.io/js-1/part-c.html"),
+    new GameInfo("משחק ניחושים משודרג", "🔟", 1, "https://yael8282.github.io/js-1/part-d.html"),
+    new GameInfo("איש תלוי", "🔤",3 , "https://yael8282.github.io/js-3/"),
+    new GameInfo("איש תלוי משודרג", "🔠",3 , "https://yael8282.github.io/js-3-2/")
+];
+function fromLesson(list, lesson){
+    let newList=[];
+    for (const l of list) {
+        if(l.lesson===lesson)
+           newList.push(l);
+    }
+    return newList;
+}
+function render(list, selected) {
+    let cards = "";
+
+    for (let game of list) {
+        if (selected === 4 || game.isFromLesson(selected)) {
+            cards += game.card();
+        }
+    }
+    document.body.innerHTML = `
+        <h1>משחקים</h1>
+
+        <button onclick="showLesson(1)">שיעור 1</button>
+        <button onclick="showLesson(3)">שיעור 3</button>
+        <button onclick="showLesson(4)">הכול</button>
+
+        <div class="games-container">
+            ${cards}
+        </div>
+    `;
+}
+function showLesson(n) {
+    if (n === 4) {
+        render(catalog, 4);
+    }
+    else {
+         render( fromLesson(catalog, n),n);
+    }
+}
+render(catalog, 4);
