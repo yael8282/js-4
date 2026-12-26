@@ -18,11 +18,11 @@ class GameInfo{
     }
     card(){
        return `<div class="game-card">
+       <div class="game-icon">${this.emoji}</div>
        <h2>${this.title}</h2>
-       <div>${this.emoji}</div>
-       <span>שיעור ${this.lesson}</span>
-       <span>${this.addedAt.toLocaleDateString("he-IL")}</span>
-       <a href=${this.link}>למשחק</a>
+       <span class="badge">שיעור ${this.lesson}</span>
+       <span class="date">${this.addedAt.toLocaleDateString("he-IL")}</span>
+       <a class="play" href=${this.link}>למשחק</a>
        </div>`;
     }
 } 
@@ -48,14 +48,18 @@ function render(list, selected) {
             cards += game.card();
         }
     }
+
     document.body.innerHTML = `
         <h1>משחקים</h1>
+        <p class="subtitle">בחרי שיעור כדי לראות את המשחקים</p>
 
-        <button onclick="showLesson(1)">שיעור 1</button>
-        <button onclick="showLesson(3)">שיעור 3</button>
-        <button onclick="showLesson(4)">הכול</button>
+        <div class="filters">
+            <button class="${selected === 1 ? "active" : ""}" onclick="showLesson(1)">שיעור 1</button>
+            <button class="${selected === 3 ? "active" : ""}" onclick="showLesson(3)">שיעור 3</button>
+            <button class="${selected === 4 ? "active" : ""}" onclick="showLesson(4)">הכול</button>
+        </div>
 
-        <div class="games-container">
+         <div class="games">
             ${cards}
         </div>
     `;
@@ -65,7 +69,8 @@ function showLesson(n) {
         render(catalog, 4);
     }
     else {
-         render( fromLesson(catalog, n),n);
+        let newList = fromLesson(catalog, n);
+        render(newList, n);
     }
 }
 render(catalog, 4);
