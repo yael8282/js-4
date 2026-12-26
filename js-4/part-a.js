@@ -37,3 +37,33 @@ function printDetails(obj){
     console.log(`יש ${count} שדות של נתונים`);
 }
 printDetails(hangman);
+
+class Game{
+    constructor(lesson,title,minutes ) {
+        this.lesson = lesson;
+        this.title = title;
+        this.minutes = minutes;
+    }
+
+}
+const games = [new Game(1, "משחק ניחושים", 35),
+    new Game(1, "משחק ניחושים משודרג", 25),
+    new Game(3, "איש תלוי", 40),
+    new Game(3, "איש תלוי משודרג", 30)
+];
+const LONG_MINUTES =35;
+let sum=0;
+let max=0;
+let maxG="";
+let count=0;
+for (const g of games) {
+    sum+=g.minutes;
+    if(g.minutes>max)
+        {max=g.minutes;
+         maxG=g.title;}
+    if(g.minutes>=LONG_MINUTES)
+       count++;
+}
+console.log(sum);
+console.log(maxG);
+console.log(count);
