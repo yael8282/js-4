@@ -69,3 +69,18 @@ function showLesson(n) {
     }
 }
 render(catalog, 4);
+
+console.log(JSON.stringify(catalog, null, 2));
+const copy = JSON.parse(JSON.stringify(catalog, null, 2));
+console.log(copy);
+console.log(copy[0].title);
+console.log(typeof copy[0].addedAt);// -התאריך נשמר כמחרוזת ולא כ Date
+//console.log(copy[0].describe());// -כי כשמעתיקים אובייקט ל json נשמרים רק נתונים ולא פונקציות
+const game = new GameInfo(
+    copy[0].title,
+    copy[0].emoji,
+    copy[0].lesson,
+    copy[0].link
+);
+
+console.log(game.describe());
